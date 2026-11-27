@@ -1,0 +1,22 @@
+{
+  "description": "Scenario B. The scenario A pickup with a third robot waiting in the far corner.",
+  "map": {
+    "task": "B",
+    "size_x": 5,
+    "size_y": 5,
+    "levels": 2,
+    "max_steps": 20,
+    "walls": [[1, 1], [3, 3]],
+    "robots": [
+      {"x": 2, "y": 0, "z": 0, "heading": 1},
+      {"x": 0, "y": 2, "z": 0, "heading": 0},
+      {"x": 4, "y": 4, "z": 0, "heading": 2}
+    ],
+    "items": [{"id": 0, "x": 2, "y": 2, "z": 1, "target": true}]
+  },
+  "actions": [[4, 5, 0], [1, 1, 0], [1, 0, 0], [0, 2, 0]],
+  "expected_steps": 4,
+  "expected_events": [
+    {"episode": 0, "step": 4, "item_id": 0, "height": 1, "collector": 1, "support_chain": [0], "target": true}
+  ]
+}

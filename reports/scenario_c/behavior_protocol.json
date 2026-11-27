@@ -1,0 +1,195 @@
+{
+ "protocol": {
+  "status": "Frozen on 2026-11-17 after the development pilot. A formal policy may be played on these starts, and their test maps drawn, only from a commit that holds this block unchanged.",
+  "study": "PLAN.md, 'Scenario C follow-up', 'Relate performance to the three B behavioral hypotheses'",
+  "questions": {
+   "H2": "Does a collector premium make the middle robot give up its place in a standing tower?",
+   "H3": "Does a supporter premium increase repeated competition for the two supporting places, the base and the middle?"
+  },
+  "policies": "the last policy (1 million steps) of every formal run of the ten-schedule comparison, with sampled actions",
+  "comparison_digest": "c4aa9f1913e15c1b",
+  "arms": [
+   "equal_team",
+   "collector_premium",
+   "collector_fixed_07",
+   "collector_fixed_03",
+   "collector_adaptive",
+   "supporter_premium",
+   "supporter_fixed_07",
+   "supporter_fixed_03",
+   "supporter_adaptive",
+   "supporter_annealed"
+  ],
+  "seeds": [
+   4001,
+   4002,
+   4003,
+   4004,
+   4005,
+   4006,
+   4007,
+   4008,
+   4009,
+   4010,
+   4011,
+   4012,
+   4013,
+   4014,
+   4015,
+   4016,
+   4017,
+   4018,
+   4019,
+   4020,
+   4021,
+   4022,
+   4023,
+   4024,
+   4025,
+   4026,
+   4027,
+   4028,
+   4029,
+   4030,
+   4031,
+   4032,
+   4033,
+   4034,
+   4035,
+   4036,
+   4037,
+   4038,
+   4039,
+   4040
+  ],
+  "seen_before": "these policies were scored on the comparison's 1,000 ordinary test maps, and their departures and contests there are described in reports/scenario_c/assembly.md; the test is on new starts and not on new policies",
+  "maps": {
+   "split": "test",
+   "map_seed": 2,
+   "pool": 800,
+   "starts": 500,
+   "action_seed": 31
+  },
+  "sets": {
+   "tower": "the walls and target of a map of the pool, with the reference plan's base and middle placed beneath the target and the third robot left on the ground where it was",
+   "middle": "the same walls and target, with one robot beneath the target and the other two, drawn at random, next to it and facing it",
+   "base": "the same walls and target, with two robots drawn at random next to the empty cell beneath the target and facing it, and the third left where it was"
+  },
+  "construction": "as in the pilot: for each kind, the first starts that the pool allows, in draw order, each labelled from its positions and headings alone before any policy acts",
+  "window": 8,
+  "rate": "for each seed and schedule, the episodes with the event divided by all scheduled episodes of the set: timeouts, early pickups and episodes without the event are included",
+  "decisions": {
+   "H2": {
+    "set": "tower",
+    "measure": "middle_left",
+    "difference": [
+     "collector_premium",
+     "equal_team"
+    ],
+    "event": "the middle robot steps down from the standing tower in the first eight joint steps"
+   },
+   "H3, base": {
+    "set": "base",
+    "measure": "base_repeated",
+    "difference": [
+     "supporter_premium",
+     "equal_team"
+    ],
+    "event": "two or more robots are refused the empty cell beneath the target, as a conflict, on at least two of the first eight joint steps"
+   },
+   "H3, middle": {
+    "set": "middle",
+    "measure": "middle_repeated",
+    "difference": [
+     "supporter_premium",
+     "equal_team"
+    ],
+    "event": "the two robots beside the base are refused the middle position, as a conflict, on at least two of the first eight joint steps"
+   }
+  },
+  "margin": 0.05,
+  "reading": "a lower bound above +5 points supports the hypothesis; an upper bound below +5 points rules out an increase of that size; an interval that touches or crosses +5 points is inconclusive",
+  "decision_intervals": "three two-sided paired Student-t intervals at 98.33% over seeds (95% for the family)",
+  "descriptive": "every measure of the pilot under all ten schedules, in windows of 8, 12 and 16 steps and in the whole episode; H2's two other readings, the middle robot stepping down on middle starts and the cell beneath the target given up on base starts; episodes without a pickup and the mean steps to the pickup with a timeout charged 100; all with unadjusted 95% intervals against equal team",
+  "h1": "exploratory and without a decision: from tower starts, the steps to the pickup, the episodes without one and the episodes with a refused climb at the standing tower, under every schedule",
+  "checks_before_play": [
+   "every start replays as labelled: the scripted third robot collects from a tower start without either support moving, and on a contest start either contestant takes the place alone while both at once are refused as a conflict",
+   "every start is distinct, and no layout of the sets is among the comparison's 1,000 test maps or the validation maps of generator seeds 0 and 1",
+   "the formal scoring and analysis, run on the pilot's policies and development starts, give the pilot's record exactly",
+   "the 400 formal runs pass the comparison's inventory"
+  ],
+  "not_in_this_protocol": "a test on freshly trained seeds; a decision for H1, whose premature climb of the third robot before the middle is ready is not defined; and a test of the seven mixed and annealed schedules, which are described only",
+  "pilot": "the last policies of the ten schedules on seeds 101-103 were played on 500 development starts of each kind; its paired SDs size the decisions below"
+ },
+ "digest": "4776e629805df211",
+ "intervals": 3,
+ "level": 0.9833333333333333,
+ "seeds": 40,
+ "sd_afforded_by_the_rule": 0.09411314121994159,
+ "decisions": {
+  "H2": {
+   "set": "tower",
+   "measure": "middle_left",
+   "difference": [
+    "collector_premium",
+    "equal_team"
+   ],
+   "event": "the middle robot steps down from the standing tower in the first eight joint steps",
+   "pilot_first": 0.6746666666666666,
+   "pilot_second": 0.017333333333333333,
+   "pilot_mean": 0.6573333333333333,
+   "pilot_sd": 0.1782395391974893,
+   "pilot_per_seed": [
+    0.474,
+    0.83,
+    0.668
+   ],
+   "seeds_the_rule_asks_for": 136,
+   "half_width_at_the_pilot_sd": 0.07050208727616585,
+   "lower_bound_at_the_pilot_values": 0.5868312460571675
+  },
+  "H3, base": {
+   "set": "base",
+   "measure": "base_repeated",
+   "difference": [
+    "supporter_premium",
+    "equal_team"
+   ],
+   "event": "two or more robots are refused the empty cell beneath the target, as a conflict, on at least two of the first eight joint steps",
+   "pilot_first": 0.11733333333333333,
+   "pilot_second": 0.012,
+   "pilot_mean": 0.10533333333333333,
+   "pilot_sd": 0.06530951946947193,
+   "pilot_per_seed": [
+    0.098,
+    0.174,
+    0.044
+   ],
+   "seeds_the_rule_asks_for": 21,
+   "half_width_at_the_pilot_sd": 0.025832974335169404,
+   "lower_bound_at_the_pilot_values": 0.07950035899816393
+  },
+  "H3, middle": {
+   "set": "middle",
+   "measure": "middle_repeated",
+   "difference": [
+    "supporter_premium",
+    "equal_team"
+   ],
+   "event": "the two robots beside the base are refused the middle position, as a conflict, on at least two of the first eight joint steps",
+   "pilot_first": 0.8,
+   "pilot_second": 0.017333333333333333,
+   "pilot_mean": 0.7826666666666666,
+   "pilot_sd": 0.04562163229580164,
+   "pilot_per_seed": [
+    0.742,
+    0.832,
+    0.774
+   ],
+   "seeds_the_rule_asks_for": 12,
+   "half_width_at_the_pilot_sd": 0.018045492690799442,
+   "lower_bound_at_the_pilot_values": 0.7646211739758672
+  }
+ },
+ "episodes": 600000
+}

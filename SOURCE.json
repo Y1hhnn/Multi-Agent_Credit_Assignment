@@ -1,0 +1,275 @@
+{
+  "source_repository": "https://github.com/Y1hhnn/Multi-Agent_Warehouse",
+  "source_commit": "f788c2cee43d073d849441aea5ba8d01ec7cc7ef",
+  "snapshot": "Working-tree files as of 2026-11-27, including uncommitted portfolio media. Copied files are byte-identical; no training was rerun to produce this snapshot.",
+  "files": [
+    {
+      "path": "pytest.ini",
+      "sha256": "6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003"
+    },
+    {
+      "path": "reports/followup_annealing/annealing.png",
+      "sha256": "815fb031ae33d58d9aa03d8f693fa173c99b75660e54f294cd81f27e0d0472fb"
+    },
+    {
+      "path": "reports/followup_annealing/results.md",
+      "sha256": "30eca87fa3e13525f2de0d7281d8d34be1ece523d2400261019be860b6c3afac"
+    },
+    {
+      "path": "reports/followup_annealing/summary.json",
+      "sha256": "90050a004a99ffbd4ccefb16c28b34422d706b82bc06a4fe6c0a1b161d577d96"
+    },
+    {
+      "path": "reports/followup_annealing/test_maps.json",
+      "sha256": "75c8f9e1b072b38eb10f264a5cbf99a2b9cf6eeb4e3903f2f217b595394e30d6"
+    },
+    {
+      "path": "reports/followup_formal/behavior_differences.png",
+      "sha256": "627b758aa528109d2bf63cf9016f662ae32608cf6c3c7431448402776847e943"
+    },
+    {
+      "path": "reports/followup_formal/results.md",
+      "sha256": "85cfb3b7553e3ea4073450529b933b8efb46ad9c46cb294512800afa2591aea4"
+    },
+    {
+      "path": "reports/followup_formal/summary.json",
+      "sha256": "f3515700c935ab173769396d0231d085df7973b268a605c97da2990437001279"
+    },
+    {
+      "path": "reports/followup_performance/adaptive_weights.png",
+      "sha256": "383543e36f901cfce3353ba6b28d4ba269a0bf8311d8bd841635bade9bf6044d"
+    },
+    {
+      "path": "reports/followup_performance/learning_curves.png",
+      "sha256": "16d85d8b8fcc2ee162db6f6b206ab5d7df7eb548a1de46a19a1b42bdf8a4555a"
+    },
+    {
+      "path": "reports/followup_performance/results.md",
+      "sha256": "950ceb4c103653e2afc75c0624a83627ab87451ec323dc1f642190a5f29844f5"
+    },
+    {
+      "path": "reports/followup_performance/summary.json",
+      "sha256": "181016e7b4430ea1dcf2937abae22f9fccdd1badcb25bf6d9d404b95a9c1bb55"
+    },
+    {
+      "path": "reports/followup_performance/ten_arm_learning_curves.png",
+      "sha256": "35eef499b8f19d3fb5b4172d7175a9a854aa4f0f8e07aacce53628b2c7b14ca3"
+    },
+    {
+      "path": "reports/followup_performance/test_maps.json",
+      "sha256": "f09f181681b0a8993af7eae99c0b79b1492a17e12320995ea73da2c0fea04632"
+    },
+    {
+      "path": "reports/phase3/results.md",
+      "sha256": "6b0c949613b5b5f7a7397588a616801077e2bd69fc99990c7af83e23aa49f698"
+    },
+    {
+      "path": "reports/phase3/summary.json",
+      "sha256": "3c5cf3da018f226059e7ec5ed4ca60a480b80d79e13f7d8b4519021f29b201fc"
+    },
+    {
+      "path": "reports/scenario_c/behavior_differences.png",
+      "sha256": "266399189acc66b6c303f88448eed87bd2069795742cd5e8cf8bb861324e3074"
+    },
+    {
+      "path": "reports/scenario_c/behavior_protocol.json",
+      "sha256": "91b74f397a03735d6e18469b46d2feba681e1c9859dbcac3092e469e6d3f6a7f"
+    },
+    {
+      "path": "reports/scenario_c/behavior_results.md",
+      "sha256": "552e54498447e3cf9c09e8fe46f5568662b8cae106bc88ea22d2087d3c00ff01"
+    },
+    {
+      "path": "reports/scenario_c/behavior_summary.json",
+      "sha256": "8e01a4c23adc4d95ded623e12718ba159cfcb85e319fd5f426422eec89b43b82"
+    },
+    {
+      "path": "reports/scenario_c/comparison.png",
+      "sha256": "b55c2b8380528794e9ce92a087e4a6485a8dc8783e24d8406a2122e5f9ef14a9"
+    },
+    {
+      "path": "reports/scenario_c/protocol.json",
+      "sha256": "fb70cc8bb30325513caa052d6f3772dd215f8f84e9f5bffc9dccc1b4be9e65b3"
+    },
+    {
+      "path": "reports/scenario_c/results.md",
+      "sha256": "c7e234cd8277984e72c372cd7a73cea458b0a629f37c2f462dff1ba807cbf9a5"
+    },
+    {
+      "path": "reports/scenario_c/summary.json",
+      "sha256": "9286d5666d1201bdfc037abc527252c8be527efa13b076a53944ec168195d0e3"
+    },
+    {
+      "path": "reports/scenario_c/test_maps.json",
+      "sha256": "4750d108ac5cc8e94cdd0068e077496cd7f7abcc1435dbb01e5f65e2b999b16a"
+    },
+    {
+      "path": "reports/videos/studies/cooperative-pickup.webp",
+      "sha256": "25f4a50ec43683c3adf7a537db861be4f6eb751999fd4f6d543170f197f4156c"
+    },
+    {
+      "path": "reports/videos/studies/learning-curves.svg",
+      "sha256": "415f8ffa090d985ecacd9d58649e8ef0e15fe61a0d26826ef278d6fd70e86d3d"
+    },
+    {
+      "path": "reports/videos/studies/overall-performance.svg",
+      "sha256": "8567f8381e7b259ba92770ac681a40cd2d97d51cf8c89e2cb1140c8870bb803e"
+    },
+    {
+      "path": "reports/videos/studies/scenario-b-full-comparison.mp4",
+      "sha256": "feb1097706d5bf1bec29715f294a6b348d005bb78be43952d6225d76f1a3402c"
+    },
+    {
+      "path": "reports/videos/studies/scenario-c-full-comparison.mp4",
+      "sha256": "4db9548f68cfc7cdb82b0c647835a36a59807887fbcda13b5f9b8ce91fe9db12"
+    },
+    {
+      "path": "reports/videos/studies/schedule-transfer.svg",
+      "sha256": "6f5b48389b7a7a49687c302353cbaf540dcc1ea2fbb7df976192a82e9442d423"
+    },
+    {
+      "path": "reports/videos/studies/six-units-of-credit.svg",
+      "sha256": "9aba4defa6411e7e712c6d2d9acad6c7f7eef495ef667446283479c2b95482fc"
+    },
+    {
+      "path": "reports/videos/studies/supporter-bonus-schedule.svg",
+      "sha256": "11b78e940e975742e7ebce13236410d17df17299c62b91a0aa4f8d1dbb0881c4"
+    },
+    {
+      "path": "reports/videos/studies/supporter-leaves.mp4",
+      "sha256": "b07490a06ad093240ef84c66d2381c9a394085072b0081ca1e5f46abe42a4723"
+    },
+    {
+      "path": "reports/videos/studies/supporters-compete.mp4",
+      "sha256": "68b67c2d01ce892d1a221c06748d12871eb297a9216ecb65f98df425a943cd0d"
+    },
+    {
+      "path": "reports/videos/studies/task-closeups.svg",
+      "sha256": "50888f31a2cc57edef452693ca3dbf3601c3b6bc9649ebafbf22573754a548af"
+    },
+    {
+      "path": "reports/videos/studies/task-comparison.mp4",
+      "sha256": "f0722014d943aacaa2b18562c94882824b874bc89948b689c3c1e25f1d16dcf1"
+    },
+    {
+      "path": "reports/videos/studies/third-robot.mp4",
+      "sha256": "cfba1642fdeff5dd039abf64fdd1523b509d3dabfc4828e71e1e030ae508479b"
+    },
+    {
+      "path": "reports/videos/studies/tower-support.mp4",
+      "sha256": "7e10e22e77da6d539a085034fb092e31216a90ebb24f782de7ec4dfa54b2834a"
+    },
+    {
+      "path": "tests/fixtures/a_mid_pickup.json",
+      "sha256": "07f063f298c7c097171a4d4488a813671e929bba7fc53c5030936baf6da7af90"
+    },
+    {
+      "path": "tests/fixtures/b_mid_pickup.json",
+      "sha256": "bac1d80069671db23acc3d9f1b6ab45cb4a231473c698b5aae67616dbbfb658f"
+    },
+    {
+      "path": "tests/fixtures/g2_solo.json",
+      "sha256": "c39a7219ab4c3d9b5dc48a7b05f94f750da575cb89116de198e99cb164cb0b66"
+    },
+    {
+      "path": "tests/fixtures/solo_ground.json",
+      "sha256": "4629473f74488f06bbbd47cb7ef2404b826e49936c75e6ecbd5386605961883c"
+    },
+    {
+      "path": "tests/helpers.py",
+      "sha256": "305b79feb9abde89d7b32f0b98261c92ccd8d1e4cadc3f1fb3c26244de1eaf70"
+    },
+    {
+      "path": "tests/test_analysis.py",
+      "sha256": "1eaa3dca37022eacfb0a38a3e5712142bfb2b24db7f0a4cdb9ae105ae2cb55bf"
+    },
+    {
+      "path": "tests/test_credit.py",
+      "sha256": "2c6130580c71553f70b3e67265c0be0edfa8d7847d9d345ab6a3bf386fd99dfe"
+    },
+    {
+      "path": "tests/test_events.py",
+      "sha256": "31a90e7f660edd528386cd697b2ab357eed6d049541f8bd0e7b31f6967268240"
+    },
+    {
+      "path": "tests/test_fixtures.py",
+      "sha256": "e4a4ac76f145de5e983f1feca44a68cee47822be0b7b53dccba3161206189435"
+    },
+    {
+      "path": "tests/test_invariants.py",
+      "sha256": "15604cd92a0c227cabda10e5c731218ef1ea28b6cbceefc16a8faf41a1db3fbd"
+    },
+    {
+      "path": "tests/test_maps.py",
+      "sha256": "d20f61f45209e7fa3bc96cd5bff039cd7febf34a1fdcb81060ff4f6e32c234dc"
+    },
+    {
+      "path": "tests/test_obs.py",
+      "sha256": "df068cf1991acec8468c430722041d70fc58deb1aee7eab375e252dbf2226ce2"
+    },
+    {
+      "path": "tests/test_ppo.py",
+      "sha256": "d7e8b8104cd05555a7c6f99c27e8ebdac9c3bcdbe683a909b9e24c453001ccc7"
+    },
+    {
+      "path": "tests/test_rules.py",
+      "sha256": "0aafd8180a5e369d4d9532d50414f06aaa9cea887b285343ce69fe4654ec8905"
+    },
+    {
+      "path": "tests/test_script.py",
+      "sha256": "70962f55fd826015f535ae7eeb661f190d0fb89f43265ac44a6b8a6bba0c1da4"
+    },
+    {
+      "path": "tests/test_train.py",
+      "sha256": "00d429e096f7002a2dca3c4d7bdb6fb62970cb04f015d0e2c6e444cd7e3a60bc"
+    },
+    {
+      "path": "warehouse/__init__.py",
+      "sha256": "b335f1344ff31d2154c547a76f7bd8d279e610b7b1ddc63ed963627530db4d51"
+    },
+    {
+      "path": "warehouse/analysis.py",
+      "sha256": "1b9e934d0272b4ddf5477618edd42cfc8a5c70601d5667dfde80f3c4da61b872"
+    },
+    {
+      "path": "warehouse/batch.py",
+      "sha256": "9575124620dac1382921bfb9d4f95d7934717c685127383f602e3f51c7493458"
+    },
+    {
+      "path": "warehouse/core.py",
+      "sha256": "377f4b79fbfeb4f44705d23bba48f54a389bca4ff174cfb82d748998b33eb34c"
+    },
+    {
+      "path": "warehouse/credit.py",
+      "sha256": "310c7ec8efb4c26d98489942f9db3f59c0f2b8fe80b131f9556cf85cb0d68cfe"
+    },
+    {
+      "path": "warehouse/evaluate.py",
+      "sha256": "d6a4e4dd5e92c7b0929f84858fe87efedbbb512882c78cc57056a3d85fbe4af4"
+    },
+    {
+      "path": "warehouse/maps.py",
+      "sha256": "a5bfc6e810c7eab97df7ef77bb8b1be204c5cddd3463b516f9b444aa9156c517"
+    },
+    {
+      "path": "warehouse/obs.py",
+      "sha256": "ab3f149a9bb6c1252488fd2193a196c097a96320b1083bb048782d4d8df967a2"
+    },
+    {
+      "path": "warehouse/opportunity.py",
+      "sha256": "1253e6e24661604ffd553d6e9e44c25def2abd3c95ecfc56f5662571bc7f0a6b"
+    },
+    {
+      "path": "warehouse/ppo.py",
+      "sha256": "f489f08aac375a717c24f74be0d3fff92b215d0d43676db49d3d17358e1e572c"
+    },
+    {
+      "path": "warehouse/script.py",
+      "sha256": "9b381ab3f408d4df6929784a8feff77f7a8949f30228398f37aafe475442a16c"
+    },
+    {
+      "path": "warehouse/train.py",
+      "sha256": "90532bc67b449c0dd3ef6f02d1d9d00d8d1df165edf8017797e56e8b59cc73e1"
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+ "protocol": {
+  "status": "Frozen on 2026-11-17 after the pilot on seeds 101-103. A formal run may start only from a commit that holds this block unchanged.",
+  "study": "PLAN.md, 'Scenario C follow-up', 'Compare reward schedules'",
+  "questions": {
+   "direction": "Does a premium of the same size teach the team faster, or leave a better policy, when it goes to the two supporters and not to the top robot?",
+   "annealing": "Can an early supporter premium accelerate learning of the tower while preserving the final success rate of equal team pay?"
+  },
+  "arms": {
+   "equal_team": {
+    "payout": "2 / 2 / 2",
+    "method": "implicit"
+   },
+   "collector_premium": {
+    "payout": "3 / 1.5 / 1.5",
+    "method": "collector_premium"
+   },
+   "collector_fixed_07": {
+    "payout": "2.7 / 1.65 / 1.65",
+    "method": "collector_premium_fixed",
+    "fixed_weight": 0.7
+   },
+   "collector_fixed_03": {
+    "payout": "2.3 / 1.85 / 1.85",
+    "method": "collector_premium_fixed",
+    "fixed_weight": 0.3
+   },
+   "collector_adaptive": {
+    "payout": "(2 + w) / (2 - w/2) / (2 - w/2)",
+    "method": "collector_premium_adaptive"
+   },
+   "supporter_premium": {
+    "payout": "1 / 2.5 / 2.5",
+    "method": "supporter_premium"
+   },
+   "supporter_fixed_07": {
+    "payout": "1.3 / 2.35 / 2.35",
+    "method": "supporter_premium_fixed",
+    "fixed_weight": 0.7
+   },
+   "supporter_fixed_03": {
+    "payout": "1.7 / 2.15 / 2.15",
+    "method": "supporter_premium_fixed",
+    "fixed_weight": 0.3
+   },
+   "supporter_adaptive": {
+    "payout": "(2 - w) / (2 + w/2) / (2 + w/2)",
+    "method": "supporter_premium_adaptive"
+   },
+   "supporter_annealed": {
+    "payout": "(2 - fw) / (2 + fw/2) / (2 + fw/2)",
+    "method": "supporter_premium_annealed"
+   }
+  },
+  "adaptive_rule": "w starts at 0.7 and becomes 0.7 - 0.4 x success after each block of 100 completed training episodes; an episode keeps the weight it had at its reset",
+  "taper": {
+   "hold_until": 120000,
+   "zero_from": 240000,
+   "read": "an episode of the annealed arm is paid at f x w as both stood at its reset"
+  },
+  "seeds": [
+   4001,
+   4002,
+   4003,
+   4004,
+   4005,
+   4006,
+   4007,
+   4008,
+   4009,
+   4010,
+   4011,
+   4012,
+   4013,
+   4014,
+   4015,
+   4016,
+   4017,
+   4018,
+   4019,
+   4020,
+   4021,
+   4022,
+   4023,
+   4024,
+   4025,
+   4026,
+   4027,
+   4028,
+   4029,
+   4030,
+   4031,
+   4032,
+   4033,
+   4034,
+   4035,
+   4036,
+   4037,
+   4038,
+   4039,
+   4040
+  ],
+  "seed_count_rule": "the plan's rule with nine intervals, applied to the pilot's paired SDs, asks for at most 9 seeds; those SDs rest on three seeds each, and 40 are used as in the formal tests of Scenario B",
+  "training": {
+   "task": "C",
+   "training_steps": 1000000,
+   "curriculum": [
+    [
+     0,
+     2,
+     2
+    ],
+    [
+     100000,
+     2,
+     0
+    ],
+    [
+     400000,
+     null,
+     0
+    ]
+   ],
+   "num_envs": 16,
+   "rollout_steps": 125,
+   "eval_interval": 20000,
+   "eval_maps": 100,
+   "eval_seed": 0
+  },
+  "curriculum_pay": "every stage pays by the arm's schedule, the stage with the tower in place included, as in the pilot",
+  "outcomes": {
+   "auc_window": "validation success at step zero and every 20,000 steps on the 100 validation maps of the runs, every robot starting on the ground, integrated by the trapezoidal rule to 240,000 steps and divided by 240,000",
+   "last_success": "sampled success of the last policy, at one million steps, on the test maps, every robot starting on the ground; a timeout counts as a failure"
+  },
+  "auc_window": 240000,
+  "test_maps": {
+   "split": "test",
+   "count": 1000,
+   "seed": 0,
+   "action_seed": 11
+  },
+  "direction_contrasts": {
+   "weight 0.3": [
+    "supporter_fixed_03",
+    "collector_fixed_03"
+   ],
+   "weight 0.7": [
+    "supporter_fixed_07",
+    "collector_fixed_07"
+   ],
+   "weight 1": [
+    "supporter_premium",
+    "collector_premium"
+   ]
+  },
+  "margin": 0.05,
+  "direction_reading": "on each of the two outcomes, an interval wholly above +0.05 favors the supporter by a meaningful amount, one wholly below -0.05 the collector; one strictly inside plus or minus 0.05 bounds the difference within five points; otherwise the estimate is reported with its size or direction unresolved",
+  "annealing_decisions": {
+   "accelerates": {
+    "difference": [
+     "supporter_annealed",
+     "equal_team"
+    ],
+    "outcome": "auc_window",
+    "boundary": 0.0,
+    "planning_gain": 0.05,
+    "reading": "supported when the whole interval lies above zero; the size is reported beside it"
+   },
+   "preserves": {
+    "difference": [
+     "supporter_annealed",
+     "equal_team"
+    ],
+    "outcome": "last_success",
+    "boundary": -0.005,
+    "planning_gain": 0.005,
+    "reading": "preserved when the whole interval lies above -0.5 points; not preserved when it lies wholly below; otherwise inconclusive"
+   },
+   "removing_the_premium_helps": {
+    "difference": [
+     "supporter_annealed",
+     "supporter_adaptive"
+    ],
+    "outcome": "last_success",
+    "boundary": 0.0,
+    "planning_gain": 0.005,
+    "reading": "supported when the whole interval lies above zero"
+   }
+  },
+  "decision_intervals": "nine two-sided paired Student-t intervals at 99.44% over seeds (95% for the family): the three direction contrasts on each of the two outcomes, and the three annealing decisions",
+  "descriptive": "every schedule minus equal team and each adaptive schedule minus its fixed 0.3 schedule, on both outcomes, with unadjusted 95% intervals; the AUC to 400,000 and to 1,000,000 steps and from 100,000 to 240,000, which leaves out the stage with the tower in place; the learning curves and the adaptive weights; and on the test maps the share of episodes that form a tower, the pickups among them, the towers that come apart and the first milestone a failure missed",
+  "not_in_this_protocol": "the behavioral links to H1-H3 of Scenario B on verified starts; they need start sets and a window from a C pilot, and can be scored later on the same trained policies",
+  "checks_before_training": [
+   "each rule pays the table's amounts on a scripted C pickup, six units per pickup and nothing without one, to whichever robots take the roles",
+   "with one seed, the annealed run and the supporter-adaptive run are identical in every log line and saved policy through 120,000 steps",
+   "seed 101 of the equal-team arm still retrains to the saved log and weights"
+  ],
+  "pilot": "the ten schedules were trained on seeds 101-103 and scored on 500 validation maps; it is development data, and its paired SDs size the seed count",
+  "missing_runs": "missing or corrupt output is retrained on the same seed; a low or diverged policy is kept"
+ },
+ "digest": "c4aa9f1913e15c1b",
+ "intervals": 9,
+ "level": 0.9944444444444445,
+ "decisions": {
+  "direction, weight 0.3, early AUC": {
+   "difference": [
+    "supporter_fixed_03",
+    "collector_fixed_03"
+   ],
+   "outcome": "auc_window",
+   "planning_gain": 0.05,
+   "pilot_mean": -0.053194444444444454,
+   "pilot_sd": 0.005985128174004278,
+   "seeds_needed": 4,
+   "sd_afforded_by_the_draft": 0.08314391295445787
+  },
+  "direction, weight 0.7, early AUC": {
+   "difference": [
+    "supporter_fixed_07",
+    "collector_fixed_07"
+   ],
+   "outcome": "auc_window",
+   "planning_gain": 0.05,
+   "pilot_mean": -0.06180555555555558,
+   "pilot_sd": 0.021994054331248847,
+   "seeds_needed": 7,
+   "sd_afforded_by_the_draft": 0.08314391295445787
+  },
+  "direction, weight 1, early AUC": {
+   "difference": [
+    "supporter_premium",
+    "collector_premium"
+   ],
+   "outcome": "auc_window",
+   "planning_gain": 0.05,
+   "pilot_mean": -0.06763888888888887,
+   "pilot_sd": 0.014507740590355122,
+   "seeds_needed": 5,
+   "sd_afforded_by_the_draft": 0.08314391295445787
+  },
+  "direction, weight 0.3, final success": {
+   "difference": [
+    "supporter_fixed_03",
+    "collector_fixed_03"
+   ],
+   "outcome": "last_success",
+   "planning_gain": 0.05,
+   "pilot_mean": 0.01933333333333335,
+   "pilot_sd": 0.011372481406154664,
+   "seeds_needed": 5,
+   "sd_afforded_by_the_draft": 0.08314391295445787
+  },
+  "direction, weight 0.7, final success": {
+   "difference": [
+    "supporter_fixed_07",
+    "collector_fixed_07"
+   ],
+   "outcome": "last_success",
+   "planning_gain": 0.05,
+   "pilot_mean": 0.04999999999999997,
+   "pilot_sd": 0.029866369046136144,
+   "seeds_needed": 9,
+   "sd_afforded_by_the_draft": 0.08314391295445787
+  },
+  "direction, weight 1, final success": {
+   "difference": [
+    "supporter_premium",
+    "collector_premium"
+   ],
+   "outcome": "last_success",
+   "planning_gain": 0.05,
+   "pilot_mean": 0.1753333333333333,
+   "pilot_sd": 0.029280255007996966,
+   "seeds_needed": 9,
+   "sd_afforded_by_the_draft": 0.08314391295445787
+  },
+  "accelerates": {
+   "difference": [
+    "supporter_annealed",
+    "equal_team"
+   ],
+   "outcome": "auc_window",
+   "planning_gain": 0.05,
+   "pilot_mean": -0.048333333333333305,
+   "pilot_sd": 0.024327767628324982,
+   "seeds_needed": 7,
+   "sd_afforded_by_the_draft": 0.08314391295445787
+  },
+  "preserves": {
+   "difference": [
+    "supporter_annealed",
+    "equal_team"
+   ],
+   "outcome": "last_success",
+   "planning_gain": 0.005,
+   "pilot_mean": 0.0020000000000000018,
+   "pilot_sd": 0.0020000000000000018,
+   "seeds_needed": 6,
+   "sd_afforded_by_the_draft": 0.008314391295445787
+  },
+  "removing_the_premium_helps": {
+   "difference": [
+    "supporter_annealed",
+    "supporter_adaptive"
+   ],
+   "outcome": "last_success",
+   "planning_gain": 0.005,
+   "pilot_mean": 0.00733333333333334,
+   "pilot_sd": 0.0011547005383792527,
+   "seeds_needed": 5,
+   "sd_afforded_by_the_draft": 0.008314391295445787
+  }
+ },
+ "largest_seeds_needed": 9,
+ "pooled_auc_sd_of_all_arms": {
+  "pooled_paired_sd": 0.03898125604755787,
+  "largest_paired_sd": 0.0698862336096899,
+  "seeds_needed_at_the_pooled_sd": 12,
+  "seeds_needed_at_the_largest_sd": 30
+ },
+ "runs": 400
+}

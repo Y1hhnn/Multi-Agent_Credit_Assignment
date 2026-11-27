@@ -1,0 +1,18 @@
+{
+  "description": "Gate G2. One robot walks east, turns north and collects a ground-level target. Used as the single-map learning check.",
+  "map": {
+    "task": "solo",
+    "size_x": 5,
+    "size_y": 5,
+    "levels": 2,
+    "max_steps": 30,
+    "walls": [[1, 1], [3, 3]],
+    "robots": [{"x": 0, "y": 0, "z": 0, "heading": 1}],
+    "items": [{"id": 0, "x": 2, "y": 2, "z": 0, "target": true}]
+  },
+  "actions": [[1], [1], [4], [1], [1]],
+  "expected_steps": 5,
+  "expected_events": [
+    {"episode": 0, "step": 5, "item_id": 0, "height": 0, "collector": 0, "support_chain": [], "target": true}
+  ]
+}
